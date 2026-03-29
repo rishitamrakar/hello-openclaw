@@ -66,6 +66,12 @@ docker compose down -v
 | `docker-compose.yml` | Runs the Gateway on port 18789, persists config in a Docker volume |
 | `.env.example` | Template for your API keys |
 
+## Make it yours
+
+Out of the box OpenClaw is a generic assistant. You can personalise it with workspace files — personality, your info, operating rules, memory.
+
+See [docs/personalisation.md](docs/personalisation.md) for the full guide.
+
 ## Adding channels
 
 WebChat works out of the box. For other channels (Telegram, Slack, etc.), you'll need to configure them via the OpenClaw CLI inside the container:
