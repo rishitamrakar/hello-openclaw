@@ -1,0 +1,16 @@
+services:
+  openclaw:
+    build: .
+    container_name: openclaw
+    ports:
+      - "18789:18789"
+    volumes:
+      - openclaw-data:/root/.openclaw
+    env_file:
+      - .env
+    environment:
+      - OPENCLAW_GATEWAY_TOKEN=${OPENCLAW_GATEWAY_TOKEN:-my-local-token}
+    restart: unless-stopped
+
+volumes:
+  openclaw-data:
