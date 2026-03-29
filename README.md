@@ -1,10 +1,12 @@
 # Hello OpenClaw
 
-Run [OpenClaw](https://github.com/openclaw/openclaw) locally inside Docker — isolated, clean, easy to tear down.
+A quick way to try [OpenClaw](https://github.com/openclaw/openclaw) — your own personal AI assistant — running inside Docker.
 
-## What is OpenClaw?
+## Why Docker?
 
-A personal AI assistant that runs on your machine and connects to messaging channels (WhatsApp, Telegram, Slack, Discord, etc.). Built on [Pi's](https://github.com/badlogic/pi-mono) agent runtime.
+If you're new to OpenClaw, running it directly on your machine means it has full access to your system. Docker keeps everything sandboxed — if something goes wrong, it stays in the container. Nothing on your machine gets touched.
+
+Once you're comfortable with how it works, you can always switch to running it directly.
 
 ## Prerequisites
 
@@ -21,12 +23,15 @@ Both should print a version number. If not, restart Docker Desktop.
 
 ## Quick Start
 
-### 1. Setup
+### 1. Clone and setup
 
 ```bash
+git clone https://github.com/rishitamrakar/hello-openclaw.git
+cd hello-openclaw
 cp .env.example .env
-# Edit .env and add your API key
 ```
+
+Edit `.env` and add your API key (e.g. Anthropic, OpenAI).
 
 ### 2. Build and run
 
@@ -34,15 +39,15 @@ cp .env.example .env
 docker compose up -d
 ```
 
-### 3. Open WebChat
+First build takes about a minute.
 
-Open this in your browser:
+### 3. Open in browser
 
 ```
 http://localhost:18789/#token=my-local-token
 ```
 
-The token auto-fills from the URL. Click **Connect** and start chatting.
+Click **Connect** and start chatting.
 
 > If you changed `OPENCLAW_GATEWAY_TOKEN` in `.env`, use that value instead of `my-local-token`.
 
@@ -58,23 +63,15 @@ docker compose down
 docker compose down -v
 ```
 
-## What's in the box
-
-| File | What it does |
-|------|-------------|
-| `Dockerfile` | Installs OpenClaw on Node 24 |
-| `docker-compose.yml` | Runs the Gateway on port 18789, persists config in a Docker volume |
-| `.env.example` | Template for your API keys |
-
 ## Make it yours
 
-Out of the box OpenClaw is a generic assistant. You can personalise it with workspace files — personality, your info, operating rules, memory.
+Out of the box OpenClaw is a generic assistant. You can personalise it — give it a personality, tell it about yourself, set rules for how it should behave.
 
 See [docs/personalisation.md](docs/personalisation.md) for the full guide.
 
 ## Adding channels
 
-WebChat works out of the box. For other channels (Telegram, Slack, etc.), you'll need to configure them via the OpenClaw CLI inside the container:
+WebChat works out of the box. For other channels (Telegram, Slack, etc.), configure them via the CLI inside the container:
 
 ```bash
 docker exec -it openclaw openclaw onboard
@@ -94,3 +91,13 @@ docker exec -it openclaw bash
 # Check OpenClaw status
 docker exec -it openclaw openclaw doctor
 ```
+
+## What's in the box
+
+| File | What it does |
+|------|-------------|
+| `Dockerfile` | Installs OpenClaw on Node 24 |
+| `docker-compose.yml` | Runs the Gateway on port 18789, persists config in a Docker volume |
+| `entrypoint.sh` | Sets up initial config (bind address, auth, origins) |
+| `.env.example` | Template for your API keys and gateway token |
+| `docs/personalisation.md` | Guide to personalising your assistant |
