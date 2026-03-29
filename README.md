@@ -63,6 +63,12 @@ docker compose down
 docker compose down -v
 ```
 
+## Running without Docker
+
+If you want full access to your local tools and files, you can run OpenClaw directly on your machine.
+
+See [docs/bare-metal.md](docs/bare-metal.md) for the setup guide.
+
 ## Make it yours
 
 Out of the box OpenClaw is a generic assistant. You can personalise it — give it a personality, tell it about yourself, set rules for how it should behave.
